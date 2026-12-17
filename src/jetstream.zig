@@ -259,6 +259,10 @@ pub const ConsumerConfig = struct {
     /// exclude `$JS.API.CONSUMER.DELETE`. Null (the default) keeps upstream behaviour:
     /// the consumer persists until deleted.
     inactive_threshold: ?u64 = null,
+    /// Keep the consumer's state in memory instead of inheriting the stream's storage. On a
+    /// file stream the server otherwise rewrites the consumer's state file as it acknowledges.
+    /// The consumer does not survive a server restart. Null: the server's default.
+    mem_storage: ?bool = null,
 };
 
 pub const ConsumerInfo = struct {
